@@ -1,0 +1,3 @@
+"""
+AgroSat AI — dashboard package
+"""

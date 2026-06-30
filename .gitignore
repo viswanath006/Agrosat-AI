@@ -1,0 +1,74 @@
+# AgroSat AI — .gitignore
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.installed.cfg
+*.egg-info
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.env/
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+.env
+*.key
+*service_account*.json
+gee_credentials.json
+
+# ── Jupyter Notebooks ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Data files (large, fetched from GEE / ISRO) ──────────────────────────────
+data/raw/*.tif
+data/raw/*.npy
+data/raw/*.nc
+data/raw/*.hdf
+data/processed/*.tif
+data/ground_truth/*.csv
+outputs/*.tif
+outputs/*.npy
+outputs/*.pdf
+outputs/pipeline_summary.json
+
+# Keep .gitkeep placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/ground_truth/.gitkeep
+!outputs/.gitkeep
+
+# ── Model checkpoints ─────────────────────────────────────────────────────────
+models/*.pkl
+models/*.h5
+models/*.pt
+models/*.pth
+models/*.json
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Streamlit cache ───────────────────────────────────────────────────────────
+.streamlit/secrets.toml

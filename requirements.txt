@@ -1,0 +1,50 @@
+# AgroSat AI — BAH 2026 PS-06
+# Python 3.10+ required
+# Install: pip install -r requirements.txt
+
+# ── Geospatial & Remote Sensing ─────────────────────────────────────────────
+earthengine-api>=0.1.390        # Google Earth Engine Python API
+geemap>=0.31.0                  # GEE helper + folium integration
+gdal>=3.6.0                     # Raster I/O, reprojection (via conda recommended)
+rasterio>=1.3.8                 # GeoTIFF read/write
+fiona>=1.9.4                    # Vector I/O (GeoPandas backend)
+geopandas>=0.14.0               # Vector layers, field polygons
+shapely>=2.0.1                  # Geometry operations
+pyproj>=3.6.0                   # CRS transformations
+rasterstats>=0.19.0             # Zonal statistics
+scipy>=1.11.4                   # Spatial interpolation
+opencv-python>=4.8.0            # Image processing (GLCM, speckle filter)
+scikit-image>=0.22.0            # Image processing utilities
+
+# ── Machine Learning & Deep Learning ────────────────────────────────────────
+scikit-learn>=1.3.2             # Random Forest, preprocessing, metrics
+xgboost>=2.0.2                  # XGBoost ensemble classifier
+tensorflow>=2.14.0              # LSTM + U-Net (GPU recommended)
+torch>=2.1.0                    # PyTorch fallback for CNN
+torchvision>=0.16.0             # Vision utilities
+
+# ── Data Science ─────────────────────────────────────────────────────────────
+numpy>=1.26.0
+pandas>=2.1.3
+matplotlib>=3.8.0
+seaborn>=0.13.0
+joblib>=1.3.2                   # Model serialization
+tqdm>=4.66.1                    # Progress bars
+
+# ── Dashboard & Visualization ────────────────────────────────────────────────
+streamlit>=1.29.0               # Web dashboard framework
+folium>=0.15.0                  # Interactive maps
+plotly>=5.18.0                  # Interactive charts
+streamlit-folium>=0.17.0        # Folium in Streamlit
+
+# ── Export & Reporting ───────────────────────────────────────────────────────
+reportlab>=4.0.7                # PDF generation
+Pillow>=10.1.0                  # Image processing for PDF
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0            # Environment variable management
+pyyaml>=6.0.1                   # Config files
+click>=8.1.7                    # CLI utilities
+loguru>=0.7.2                   # Structured logging
+requests>=2.31.0                # HTTP requests
+boto3>=1.34.0                   # AWS S3 integration

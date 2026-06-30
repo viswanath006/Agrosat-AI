@@ -1,0 +1,10 @@
+# This directory contains GPS ground truth validation data:
+#
+# Expected format (CSV):
+#   lat, lon, crop_label, date
+#   17.234, 80.123, 0, 2024-08-15     (0=Rice)
+#   16.891, 79.456, 1, 2024-11-20     (1=Wheat)
+#
+# Crop labels: 0=Rice, 1=Wheat, 2=Cotton, 3=Other
+#
+# Load with: utils/validation.py → load_gps_points()

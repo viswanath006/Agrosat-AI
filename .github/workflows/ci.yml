@@ -1,0 +1,59 @@
+name: AgroSat AI — CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install core dependencies (CPU-only)
+        run: |
+          pip install --upgrade pip
+          pip install numpy pandas scikit-learn xgboost scipy
+          pip install streamlit plotly folium streamlit-folium
+          pip install reportlab Pillow loguru python-dotenv pyyaml click requests
+          # Install rasterio from wheels for CI speed
+          pip install rasterio || echo "rasterio install failed — skipping"
+          pip install geopandas shapely pyproj || echo "geopandas install failed — skipping"
+
+      - name: Lint with flake8
+        run: |
+          pip install flake8
+          flake8 . --count --max-line-length=100 \
+            --extend-ignore=E203,W503 \
+            --exclude=.venv,__pycache__,.eggs
+
+      - name: Run pipeline unit tests
+        run: |
+          python pipeline/preprocess.py
+          python pipeline/features.py
+          python pipeline/water_balance.py
+          python pipeline/ingest.py --mode demo --outdir data/raw
+
+      - name: Run advisory pipeline (demo)
+        run: |
+          python pipeline/advisory.py --mode demo --pixels 500
+
+      - name: Run validation demo
+        run: |
+          python utils/validation.py
+
+      - name: Check dashboard import
+        run: |
+          python -c "import sys; sys.path.insert(0, '.'); import dashboard"
